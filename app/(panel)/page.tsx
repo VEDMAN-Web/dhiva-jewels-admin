@@ -12,14 +12,14 @@ import type { Stats } from '@/lib/types'
 export default function Home() {
   const me = useMe()
   const { data, error } = useLoad(() => api<Stats>('/stats'))
-  if (!data) return <><Top title={`Hello, ${me.name.split(' ')[0]}`} /><Waiting error={error} /></>
+  if (!data) return <><Top title={`Hello, ${me.name.split(' ')[0]}`} tab="Home" /><Waiting error={error} /></>
 
   const best = Math.max(...data.salesWeek.map((d) => d.total), 1)
   const week = data.salesWeek.reduce((sum, d) => sum + d.total, 0)
   const weekday = (date: string) => new Date(`${date}T00:00:00Z`).toLocaleDateString('en-IN', { weekday: 'short', timeZone: 'UTC' })
   return (
     <>
-      <Top title={`Hello, ${me.name.split(' ')[0]}`} />
+      <Top title={`Hello, ${me.name.split(' ')[0]}`} tab="Home" />
       <div className="tiles">
         <div className="tile"><span>Orders today</span><b>{data.ordersToday}</b></div>
         <div className="tile"><span>Sales today</span><b>{rupees(data.salesToday)}</b></div>

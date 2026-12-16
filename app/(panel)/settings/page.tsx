@@ -100,7 +100,7 @@ export default function SettingsPage() {
                 help="Keep this off while the store is being built or runs on a test address. Turn it on once, on the day your real domain is connected. If it is off, nobody can find you on Google." />
               <Toggle label="Animations" on={s.motion} onChange={(motion) => set({ motion })} hint="Turn off for a calm, still store. Photos and buttons keep working." />
             </Panel>
-            <Panel title="Store photo for shared links" help="Shown when someone shares a page on WhatsApp or Instagram and that page has no photo of its own.">
+            <Panel title="Store photo for shared links" help="When someone shares a link on WhatsApp or Instagram, a card with the Dhiva name, the page title and a photo is made by itself. This photo is used when the page has none of its own.">
               <PhotoField label="Photo" value={s.seo.image} altError={errors['seo.image.alt']} onChange={(image) => set({ seo: { ...s.seo, image: image ?? undefined } })} />
               <p className="hint">Each page has its own Google title and description. To change the ones for your home page, open Pages, then Home, then Google and settings.</p>
             </Panel>

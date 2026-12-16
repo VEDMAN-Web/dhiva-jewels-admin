@@ -18,7 +18,8 @@ function autoGoogle(p: Product, category?: Collection) {
   const tone = { mixed: 'Two Tone', gold: 'Gold Colour', silver: 'Silver Colour' }[p.tone]
   const kind = !category ? 'Jewellery' : category.slug === 'earrings' ? category.name : category.name.replace(/s$/, '')
   const words = p.name.toLowerCase().includes(kind.toLowerCase()) ? ` in ${tone}` : `, ${tone} ${kind}`
-  return { title: `${p.name || 'Product name'}${words}, ₹${p.price ?? 0} | Dhiva`, description: `${p.name || 'Product name'} in ${tone.toLowerCase()} for ₹${p.price ?? 0}. ${p.description}` }
+  const name = (p.name || 'Product name').replace(/(^|[ -])([a-z])/g, (_, gap, letter) => gap + letter.toUpperCase())
+  return { title: `${name}${words} | Dhiva`, description: `${p.name || 'Product name'} in ${tone.toLowerCase()} for ₹${p.price ?? 0}. ${p.description}` }
 }
 
 const blank = {
