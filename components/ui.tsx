@@ -13,7 +13,7 @@ export function Top({ title, back, isNew, dirty, busy, onSave, saveLabel = 'Save
       <h1>{title}</h1>
       {onSave && (dirty || busy || !isNew) && (
         <span className={busy ? 'state' : dirty ? 'state dirty' : 'state saved'} role="status">
-          {busy ? 'Saving' : dirty ? 'Not saved yet' : <><Icon name="check" size={16} />Saved</>}
+          {busy ? 'Saving' : dirty ? <span>Not saved<span className="on-desk"> yet</span></span> : <><Icon name="check" size={16} />Saved</>}
         </span>
       )}
       {children}

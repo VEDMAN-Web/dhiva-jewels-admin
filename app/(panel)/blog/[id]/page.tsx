@@ -89,7 +89,7 @@ export default function PostPage() {
         </div>
       </div>
       <GoogleBox seo={p.seo} onChange={(seo) => set({ seo })} errors={errors} path={`/blog/${p.slug || toAddress(p.title)}`}
-        auto={{ title: `${p.title || 'Article title'} | Dhiva`, description: p.blocks[0]?.text ?? '', image: p.image }}
+        auto={{ title: `${p.title || 'Article title'} | Dhiva`, description: p.blocks[0]?.text || p.hook, image: p.image }}
         checks={[
           { ok: words >= 300, text: `The article has 300 words or more (now ${words})` },
           { ok: p.blocks.length > 0 && p.blocks.every((b) => b.heading.trim()), text: 'Every block has a heading' },

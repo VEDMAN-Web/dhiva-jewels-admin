@@ -38,6 +38,7 @@ a { color: inherit; text-decoration: none; }
 ul, ol { list-style: none; padding: 0; }
 img { display: block; max-width: 100%; }
 button, input, select, textarea { font: inherit; color: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
 button { cursor: pointer; }
 button:disabled { cursor: not-allowed; }
 fieldset { border: 0; padding: 0; min-width: 0; }
@@ -221,7 +222,7 @@ details summary { display: flex; align-items: center; min-height: 44px; font-wei
 .handle:active { cursor: grabbing; }
 .handle[data-off] { opacity: .35; cursor: not-allowed; }
 .pick { display: flex; align-items: center; gap: 10px; min-height: 60px; padding: 8px 6px 8px 10px; }
-.pick .grow { overflow-wrap: anywhere; font-weight: 500; font-size: 14px; }
+.pick .grow { overflow-wrap: break-word; font-weight: 500; font-size: 14px; }
 .pick small { font-weight: 400; }
 .inside { padding: 16px; border-top: 1px solid var(--line); }
 
@@ -417,7 +418,8 @@ address span { display: block; }
   .top { gap: 8px; min-height: 68px; margin: 0 -16px; padding: 10px 16px; }
   .top:has(> .btn.icon:first-child) { padding-left: 6px; }
   h1 { font-size: 26px; }
-  .top .state { font-size: 13px; max-width: 64px; white-space: normal; line-height: 1.2; }
+  .top .state { font-size: 13px; }
+  .on-desk { display: none; }
   .panel { padding: 18px 16px; }
   .tabs { width: auto; margin-inline: -16px; max-width: none; padding-inline: 16px; border-inline: 0; border-radius: 0; }
   .filters .tabs { flex: 1 0 calc(100% + 32px); }
@@ -466,6 +468,11 @@ address span { display: block; }
   .photo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 }
 @media (max-width: 480px) {
+  .card > .pick { flex-wrap: wrap; row-gap: 0; padding-bottom: 2px; }
+  .card > .pick > .thumb + .grow { flex-basis: calc(100% - 60px); }
+  .card > .pick > .grow { flex-basis: 100%; }
+  .card > .pick > .tools { width: 100%; justify-content: flex-end; }
+  .card > .pick > .tools .mover { margin-right: auto; margin-left: -8px; }
   .pair { grid-template-columns: minmax(0, 1fr); }
   .thumb.lg { width: 88px; height: 110px; }
   .status .btn { flex: 1 1 auto; }

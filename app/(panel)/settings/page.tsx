@@ -1,7 +1,7 @@
 'use client'
 import { useState } from 'react'
 import { FieldForm } from '@/components/FieldForm'
-import { GoogleBox } from '@/components/GoogleBox'
+import { PhotoField } from '@/components/photos'
 import { StoreAddresses } from '@/components/pickers'
 import { useMe } from '@/components/Shell'
 import { Num, Panel, Problem, Tabs, Text, Toggle, Top, Waiting } from '@/components/ui'
@@ -70,7 +70,7 @@ export default function SettingsPage() {
         {tab === 'store' && (
           <Panel title="Store details">
             <Text label="Store name" required value={s.storeName} max={40} error={errors.storeName} onChange={(storeName) => set({ storeName })} />
-            <Text label="Short line about the store" value={s.tagline} max={120} error={errors.tagline} onChange={(tagline) => set({ tagline })} />
+            <Text label="Short line about the store" value={s.tagline} max={120} error={errors.tagline} onChange={(tagline) => set({ tagline })} help="Google uses this line for pages where you did not write a Google description." />
             <Text label="WhatsApp number" type="tel" value={s.whatsapp} error={errors.whatsapp} onChange={(v) => set({ whatsapp: v.replace(/\D/g, '') })} hint="Numbers only, starting with 91. Example: 919876543210" />
             <Text label="Email" type="email" value={s.email} error={errors.email} onChange={(email) => set({ email })} />
             <Text label="Instagram link" type="url" value={s.instagram} error={errors.instagram && 'Paste the full link, starting with https://'} placeholder="https://www.instagram.com/yourstore" onChange={(instagram) => set({ instagram })} />
@@ -100,8 +100,10 @@ export default function SettingsPage() {
                 help="Keep this off while the store is being built or runs on a test address. Turn it on once, on the day your real domain is connected. If it is off, nobody can find you on Google." />
               <Toggle label="Animations" on={s.motion} onChange={(motion) => set({ motion })} hint="Turn off for a calm, still store. Photos and buttons keep working." />
             </Panel>
-            <GoogleBox seo={s.seo} onChange={(seo) => set({ seo })} errors={errors} path="/"
-              auto={{ title: [s.storeName, s.tagline].filter(Boolean).join(' | '), description: s.footerText }} />
+            <Panel title="Store photo for shared links" help="Shown when someone shares a page on WhatsApp or Instagram and that page has no photo of its own.">
+              <PhotoField label="Photo" value={s.seo.image} altError={errors['seo.image.alt']} onChange={(image) => set({ seo: { ...s.seo, image: image ?? undefined } })} />
+              <p className="hint">Each page has its own Google title and description. To change the ones for your home page, open Pages, then Home, then Google and settings.</p>
+            </Panel>
           </>
         )}
       </fieldset>

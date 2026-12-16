@@ -8,10 +8,18 @@ import { PickCollection, PickMany } from '@/components/pickers'
 import { move, SortList } from '@/components/SortList'
 import { Num, Panel, Problem, Select, Text, Toggle, Top, Waiting } from '@/components/ui'
 import { WebAddress } from '@/components/WebAddress'
-import { api, STORE } from '@/lib/api'
+import { api, loadAll, STORE } from '@/lib/api'
 import { toAddress } from '@/lib/format'
-import { useEditor } from '@/lib/hooks'
-import type { Product } from '@/lib/types'
+import { useEditor, useLoad } from '@/lib/hooks'
+import type { Collection, Product } from '@/lib/types'
+
+// Same words as the store writes when the Google boxes are empty (autoProductMeta in the store code).
+function autoGoogle(p: Product, category?: Collection) {
+  const tone = { mixed: 'Two Tone', gold: 'Gold Colour', silver: 'Silver Colour' }[p.tone]
+  const kind = !category ? 'Jewellery' : category.slug === 'earrings' ? category.name : category.name.replace(/s$/, '')
+  const words = p.name.toLowerCase().includes(kind.toLowerCase()) ? ` in ${tone}` : `, ${tone} ${kind}`
+  return { title: `${p.name || 'Product name'}${words}, ₹${p.price ?? 0} | Dhiva`, description: `${p.name || 'Product name'} in ${tone.toLowerCase()} for ₹${p.price ?? 0}. ${p.description}` }
+}
 
 const blank = {
   slug: '', name: '', sku: '', hook: '', description: '', category: '', collections: [], tone: 'gold', images: [], stock: 0,
@@ -23,6 +31,7 @@ export default function ProductPage() {
   const isNew = id === 'new'
   const router = useRouter()
   const edit = useEditor<Product>(isNew ? null : `/products/${id}`, blank)
+  const { data: collections } = useLoad(() => loadAll<Collection>('/collections'))
   const { draft: p, set, errors } = edit
   const back = { href: '/products', label: 'Back to products' }
   if (!p) return <><Top title="Product" back={back} /><Waiting error={edit.loadError} /></>
@@ -108,7 +117,7 @@ export default function ProductPage() {
         </div>
       </div>
       <GoogleBox seo={p.seo} onChange={(seo) => set({ seo })} errors={errors} path={`/product/${p.slug || toAddress(p.name)}`}
-        auto={{ title: `${p.name || 'Product name'} | Dhiva`, description: p.description, image: p.images[0] }}
+        auto={{ ...autoGoogle(p, collections?.find((c) => c.slug === p.category)), image: p.images[0] }}
         checks={[
           { ok: p.images.length >= 2, text: 'There are at least 2 photos' },
           { ok: p.images.length > 0 && p.images.every((i) => i.alt.trim()), text: 'Every photo has a description' },

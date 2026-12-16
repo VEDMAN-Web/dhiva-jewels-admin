@@ -60,7 +60,7 @@ export default function CollectionPage() {
         </Panel>
         <div className="stack">
           <Panel title="On the store">
-            <Toggle label="Shoppers can see it" on={c.status === 'live'} onChange={(on) => set({ status: on ? 'live' : 'draft' })} hint={products ? `${inside.length} live ${inside.length === 1 ? 'product' : 'products'} inside. Wait for 6 or more before you show it.` : undefined} />
+            <Toggle label="Shoppers can see it" on={c.status === 'live'} onChange={(on) => set({ status: on ? 'live' : 'draft' })} hint={products ? `${inside.length} live ${inside.length === 1 ? 'product' : 'products'} inside.${inside.length < 6 ? ' Wait for 6 or more before you show it.' : ''}` : undefined} />
             {!isNew && edit.saved?.status === 'live' && <a className="link" href={`${STORE}/jewellery/${edit.saved.slug}`} target="_blank" rel="noreferrer">See it on the store</a>}
           </Panel>
           <Panel title="Photo"><PhotoField label="Collection photo" value={c.image} error={errors.image} altError={errors['image.alt']} onChange={(image) => set({ image: image ?? undefined })} /></Panel>
@@ -73,7 +73,7 @@ export default function CollectionPage() {
         </div>
       </div>
       <GoogleBox seo={c.seo} onChange={(seo) => set({ seo })} errors={errors} path={`/jewellery/${c.slug || toAddress(c.name)}`}
-        auto={{ title: `${c.h1 || c.name || 'Collection name'} | Dhiva`, description: c.intro, image: c.image }}
+        auto={{ title: `${c.h1 || c.name || 'Collection name'}${inside.length ? ` from ₹${Math.min(...inside.map((p) => p.price ?? 0))}` : ''} | Dhiva`, description: c.intro, image: c.image ?? inside[0]?.images[0] }}
         checks={[
           { ok: inside.length >= 6, text: `At least 6 live products are inside (now ${inside.length})` },
           { ok: c.intro.trim().length >= 80, text: 'The short intro says something useful (80 letters or more)' },

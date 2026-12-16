@@ -60,6 +60,8 @@ export default function PageEditor() {
   }
   const openSection = (sid: string) => { listTop.current = window.scrollY; setOpenId(sid) }
 
+  const top = page.sections.find((s) => s.live)?.props ?? {}
+
   async function save() {
     const fresh = await edit.save(async (d) => {
       sent.current = d.sections.map((s) => s.id)
@@ -115,7 +117,7 @@ export default function PageEditor() {
                 {page.key !== 'home' && <Toggle label="Shoppers can see it" on={page.status === 'live'} onChange={(on) => set({ status: on ? 'live' : 'draft' })} />}
               </Panel>
               <GoogleBox seo={page.seo} onChange={(seo) => set({ seo })} errors={errors} path={page.path}
-                auto={{ title: `${(page.sections.find((s) => s.type === 'band')?.props.title as string) || page.name} | Dhiva`, description: '' }}
+                auto={{ title: `${(top.title as string) || page.name} | Dhiva`, description: (top.text as string) || '' }}
                 checks={[{ ok: !!page.seo.description, text: 'You wrote a description in your own words' }, { ok: page.sections.some((s) => s.live), text: 'At least one section is showing' }]} />
               {!page.system && <button type="button" className="btn badline" onClick={removePage}><Icon name="bin" />Delete this page</button>}
             </div>
