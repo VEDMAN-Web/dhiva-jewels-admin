@@ -1,4 +1,4 @@
-import type { NextRequest } from 'next/server'
+import { NextResponse, type NextRequest } from 'next/server'
 
 export const COOKIE = 'dhiva_admin'
 export const API_URL = (process.env.API_URL || 'http://localhost:4000').replace(/\/$/, '')
@@ -20,3 +20,24 @@ export const notFromThisSite = () =>
 
 export const storeIsDown = () =>
   Response.json({ error: 'The store server is not answering. Wait a minute and try again.' }, { status: 502 })
+
+// Both ways in (password, or the one-time link) answer with a token, which stays in a cookie page scripts cannot read.
+export async function signIn(req: NextRequest, way: 'login' | 'welcome') {
+  if (!fromThisSite(req)) return notFromThisSite()
+  let res: Response
+  try {
+    res = await fetch(`${API_URL}/admin/${way}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: await req.text(),
+      cache: 'no-store',
+    })
+  } catch {
+    return storeIsDown()
+  }
+  const data = await res.json().catch(() => ({ error: 'Something went wrong. Try again.' }))
+  if (!res.ok) return NextResponse.json(data, { status: res.status })
+  const out = NextResponse.json({ admin: data.admin })
+  out.cookies.set(COOKIE, data.token, cookieOptions)
+  return out
+}

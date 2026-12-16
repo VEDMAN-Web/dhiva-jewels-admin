@@ -21,49 +21,24 @@ Checks before every release: `npm run typecheck` and `npm run build`.
 
 | Name | When it is read | What it is |
 |---|---|---|
-| `API_URL` | when the admin starts | Address of the API as this server sees it, for example `http://api:4000` |
+| `API_URL` | when the admin starts | Address of the API as this server sees it, for example `http://127.0.0.1:4600` |
 | `ADMIN_URL` | when the admin starts | The exact address you open the admin at, for example `https://admin.example.com`. Saves from any other address are refused |
 | `NEXT_PUBLIC_MEDIA_URL` | when it is built | Public address of the photos |
 | `NEXT_PUBLIC_STORE_URL` | when it is built | Public address of the store, used for links and the page preview |
 
 Never commit real values. `.env*` files are ignored by git.
 
-## Put it on the droplet with Docker
+## Going live
 
-The image runs as a normal user, not root, and listens on port 3001.
+Push to `main`. The server looks at GitHub every minute, builds the new version, tests that it opens and only then switches to it.
+If anything fails, the old version keeps running. The scripts are in the `dhiva-jewels` repo, folder `deploy`.
 
-```
-docker build -t dhiva-admin \
-  --build-arg NEXT_PUBLIC_MEDIA_URL=https://api.example.com \
-  --build-arg NEXT_PUBLIC_STORE_URL=https://www.example.com .
-```
-
-In the compose file that also holds the API and Caddy:
-
-```yaml
-admin:
-  image: dhiva-admin
-  restart: unless-stopped
-  environment:
-    API_URL: http://api:4000
-    ADMIN_URL: https://admin.example.com
-```
-
-In the Caddyfile:
-
-```
-admin.example.com {
-  reverse_proxy admin:3001
-}
-```
-
-Do not open port 3001 to the internet. Only Caddy should reach it.
-HTTPS is required: the login cookie is only sent over HTTPS (localhost is the one exception).
+First login: the owner gets a one-time link (`/welcome#...`) to choose a password. How to make one is in `deploy/README.md`.
 If login says the request did not come from the admin panel, `ADMIN_URL` does not match the address in the browser.
 
 ## How it is put together
 
-- `app/api/login` and `app/api/logout` keep the login token in a cookie that page scripts cannot read.
+- `app/api/login`, `app/api/welcome` and `app/api/logout` keep the login token in a cookie that page scripts cannot read.
 - `app/api/a/[...path]` passes calls to `${API_URL}/admin/...` with that token.
 - `app/(panel)` has one folder per screen.
 - `components/FieldForm.tsx` builds the section forms from the API's `/admin/section-types`. A new section type in the API shows up here with no admin change.
