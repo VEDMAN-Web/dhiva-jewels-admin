@@ -308,13 +308,25 @@ progress { width: 100%; height: 8px; margin-top: 8px; accent-color: var(--emeral
 .break { overflow-wrap: anywhere; }
 
 /* Home */
-.tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.tiles.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .tile { display: flex; flex-direction: column; gap: 6px; padding: 18px 20px; border: 1px solid rgba(200, 145, 47, .3); border-radius: var(--round); background: var(--glass); }
 .tile span { font-size: 14px; color: var(--soft); }
 .tile b { font-size: 28px; line-height: 1.1; font-variant-numeric: tabular-nums; }
 a.tile:hover { border-color: var(--gold); background: #fff; }
 .bars { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; text-align: center; font-size: 13px; color: var(--soft); }
 .bars li { display: flex; flex-direction: column; gap: 6px; }
+/* Visitors */
+.bars.many { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 3px; }
+.bars.many .bar-track i { width: 82%; border-radius: 3px 3px 0 0; }
+.bars.many li > span:last-of-type { height: 18px; white-space: nowrap; overflow: visible; display: flex; justify-content: center; }
+.bars .bar-track { position: relative; }
+.share { display: grid; gap: 2px; }
+.share li { position: relative; display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 12px; border-radius: 8px; overflow: hidden; }
+.share li i { position: absolute; inset: 4px auto 4px 0; border-radius: 8px; background: rgba(200, 145, 47, .18); }
+.share li > * { position: relative; }
+.share li > i { position: absolute; }
+.share b { font-variant-numeric: tabular-nums; }
 .bar-value { font-size: 12px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
 .bar-track { display: flex; align-items: flex-end; justify-content: center; height: 150px; border-bottom: 1px solid var(--edge); }
 .bar-track i { width: min(34px, 70%); min-height: 2px; border-radius: 5px 5px 0 0; background: var(--emerald); }
@@ -409,7 +421,7 @@ address span { display: block; }
   .two, .two.wide-left { grid-template-columns: minmax(0, 1fr); }
   .builder, .google-grid { grid-template-columns: minmax(0, 1fr); }
   .builder:not([data-show=preview]) .preview { display: none; }
-  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tiles, .tiles.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 860px) {

@@ -67,6 +67,7 @@ export default function PostPage() {
                     </div>
                     <Text label="Heading" value={b.heading} max={120} error={errors[`blocks.${i}.heading`]} onChange={(heading) => put({ heading })} />
                     <Text label="Text" rows={6} value={b.text} max={5000} error={errors[`blocks.${i}.text`]} onChange={(text) => put({ text })} />
+                    <PhotoField label="Photo in this block" value={b.image} error={errors[`blocks.${i}.image`]} altError={errors[`blocks.${i}.image.alt`]} onChange={(image) => put({ image })} />
                   </div>
                 )
               }}

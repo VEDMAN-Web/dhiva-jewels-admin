@@ -15,7 +15,7 @@ export type Collection = {
 }
 export type Post = {
   id: string; slug: string; title: string; hook: string; topic: 'Styling' | 'Care' | 'Gifting'
-  image?: Img; blocks: { heading: string; text: string }[]; tip: string; products: string[]
+  image?: Img; blocks: { heading: string; text: string; image?: Img | null }[]; tip: string; products: string[]
   collection?: string; status: Status; publishedAt?: string; seo: Seo
 }
 export type Section = { id: string; type: string; live: boolean; props: Record<string, unknown> }
@@ -26,6 +26,7 @@ export type Page = {
 export type Link = { label: string; href: string }
 export type Settings = {
   storeName: string; tagline: string; whatsapp: string; instagram: string; email: string; address: string
+  business: { name: string; officer: string; officerRole: string; officerEmail: string; officerPhone: string }
   ribbon: string[]; nav: Link[]; footer: { title: string; links: Link[] }[]; footerText: string
   offer: { on: boolean; count?: number; price?: number; label: string }
   delivery: { fee?: number; freeAbove?: number; minDays?: number; maxDays?: number }
@@ -46,7 +47,14 @@ export type Redirect = { id: string; from: string; to: string }
 export type Subscriber = { id: string; phone: string; source: string; active: boolean; createdAt: string }
 export type Message = { id: string; orderNumber: string; text: string; phone: string; status: 'new' | 'done'; createdAt: string }
 export type Admin = { id: string; name: string; email: string; role: 'owner' | 'editor'; active: boolean }
+export type Traffic = {
+  online: number; people: number; views: number; orders: number
+  days: { date: string; people: number; views: number; orders: number }[]
+  pages: Row[]; sources: Row[]; devices: Row[]
+}
+type Row = { name: string; people: number; views: number }
 export type Stats = {
+  visitorsToday: number; online: number
   ordersToday: number; salesToday: number; salesWeek: { date: string; total: number; orders: number }[]
   toPack: number; lowStock: Product[]; newMessages: number; subscribers: number; recentOrders: Order[]
 }

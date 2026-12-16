@@ -14,6 +14,7 @@ type Item = { href: string; label: string; icon: IconName; owner?: boolean }
 const groups: { name: string; items: Item[] }[] = [
   { name: 'Shop', items: [
     { href: '/', label: 'Home', icon: 'home' },
+    { href: '/visitors', label: 'Visitors', icon: 'visitors' },
     { href: '/orders', label: 'Orders', icon: 'orders' },
     { href: '/products', label: 'Products', icon: 'products' },
     { href: '/collections', label: 'Collections', icon: 'collections' },

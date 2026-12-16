@@ -68,6 +68,7 @@ export default function SettingsPage() {
           </Panel>
         )}
         {tab === 'store' && (
+          <>
           <Panel title="Store details">
             <Text label="Store name" required value={s.storeName} max={40} error={errors.storeName} onChange={(storeName) => set({ storeName })} />
             <Text label="Short line about the store" value={s.tagline} max={120} error={errors.tagline} onChange={(tagline) => set({ tagline })} help="Google uses this line for pages where you did not write a Google description." />
@@ -76,6 +77,14 @@ export default function SettingsPage() {
             <Text label="Instagram link" type="url" value={s.instagram} error={errors.instagram && 'Paste the full link, starting with https://'} placeholder="https://www.instagram.com/yourstore" onChange={(instagram) => set({ instagram })} />
             <Text label="Address" rows={3} value={s.address} max={300} error={errors.address} onChange={(address) => set({ address })} help="Shown on the store and to Google. Shoppers trust a store with a real address." />
           </Panel>
+          <Panel title="Business details" help="Indian law asks online shops to show these. They appear on the Privacy policy and Terms and conditions pages. A grievance officer is simply the person who answers complaints, it can be you.">
+            <Text label="Legal name of the business" value={s.business?.name ?? ''} max={120} error={errors['business.name']} onChange={(name) => set({ business: { ...s.business, name } })} />
+            <Text label="Grievance officer, name" value={s.business?.officer ?? ''} max={80} error={errors['business.officer']} onChange={(officer) => set({ business: { ...s.business, officer } })} />
+            <Text label="Their job title" value={s.business?.officerRole ?? ''} max={80} error={errors['business.officerRole']} onChange={(officerRole) => set({ business: { ...s.business, officerRole } })} />
+            <Text label="Their email" type="email" value={s.business?.officerEmail ?? ''} error={errors['business.officerEmail']} onChange={(officerEmail) => set({ business: { ...s.business, officerEmail } })} />
+            <Text label="Their phone number" type="tel" value={s.business?.officerPhone ?? ''} max={20} error={errors['business.officerPhone']} onChange={(officerPhone) => set({ business: { ...s.business, officerPhone } })} />
+          </Panel>
+          </>
         )}
         {tab === 'menu' && (
           <>

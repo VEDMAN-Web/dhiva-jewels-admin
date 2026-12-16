@@ -4,6 +4,7 @@ const paths = {
   products: 'M7 4h10l4 5-9 11L3 9zM3 9h18M9 9l3 11 3-11',
   collections: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
   customers: 'M9 11a4 4 0 100-8 4 4 0 000 8zM2 21c0-4 3-6 7-6s7 2 7 6M16 4a4 4 0 010 7M18 15c2.5.8 4 2.8 4 6',
+  visitors: 'M4 20V10M10 20V4M16 20v-7M22 20H2',
   pages: 'M4 4h16v4H4zM4 11h16v4H4zM4 18h16v2H4z',
   blog: 'M5 3h11l3 3v15H5zM8 9h8M8 13h8M8 17h5',
   photos: 'M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 6M15.5 9.5h.01',

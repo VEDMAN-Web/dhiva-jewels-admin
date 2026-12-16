@@ -21,6 +21,8 @@ export default function Home() {
     <>
       <Top title={`Hello, ${me.name.split(' ')[0]}`} tab="Home" />
       <div className="tiles">
+        <Link className="tile" href="/visitors"><span>Visitors today</span><b>{data.visitorsToday}</b></Link>
+        <Link className="tile" href="/visitors"><span>On the store right now</span><b>{data.online}</b></Link>
         <div className="tile"><span>Orders today</span><b>{data.ordersToday}</b></div>
         <div className="tile"><span>Sales today</span><b>{rupees(data.salesToday)}</b></div>
         <Link className="tile" href="/orders?status=placed"><span>Orders to pack</span><b>{data.toPack}</b></Link>
