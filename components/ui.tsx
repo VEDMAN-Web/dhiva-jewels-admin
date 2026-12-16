@@ -1,15 +1,15 @@
 'use client'
 import Link from 'next/link'
-import { useEffect, useId, useRef, type ReactNode } from 'react'
+import { useId, useRef, type ReactNode } from 'react'
 import { Icon, type IconName } from './Icon'
 
 export function Top({ title, tab = title, back, isNew, dirty, busy, onSave, saveLabel = 'Save', children }: {
   title: string; tab?: string; back?: { href: string; label: string }; isNew?: boolean; dirty?: boolean; busy?: boolean
   onSave?: () => void; saveLabel?: string; children?: ReactNode
 }) {
-  useEffect(() => { document.title = `${tab} | Dhiva Admin` }, [tab])
   return (
     <header className="top">
+      <title>{`${tab} | Dhiva Admin`}</title>
       {back && <Link href={back.href} className="btn icon" aria-label={back.label}><Icon name="back" /></Link>}
       <h1>{title}</h1>
       {onSave && (dirty || busy || !isNew) && (

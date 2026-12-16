@@ -8,7 +8,6 @@ const body = Montserrat({ subsets: ['latin'], weight: ['400', '500', '600'], var
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.ADMIN_URL || 'http://localhost:3101'),
-  title: { default: 'Dhiva Admin', template: '%s | Dhiva Admin' },
   description: 'Orders, products, pages and photos of the Dhiva store, in one place.',
   applicationName: 'Dhiva Admin',
   appleWebApp: { title: 'Dhiva Admin' },
