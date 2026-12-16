@@ -30,7 +30,7 @@ function Numbers() {
   if (!data.total) return <Empty icon="customers" title="No sign-ups yet"><p>Numbers from the WhatsApp sign-up section show up here.</p></Empty>
   return (
     <>
-      <p className="count-line">{data.total} {data.total === 1 ? 'person' : 'people'} asked for updates<Help about="the list">These people agreed to get messages from you. Send only useful news, and stop when someone asks. The download opens in Excel or Google Sheets.</Help></p>
+      <div className="count-line">{data.total} {data.total === 1 ? 'person' : 'people'} asked for updates<Help about="the list">These people agreed to get messages from you. Send only useful news, and stop when someone asks. The download opens in Excel or Google Sheets.</Help></div>
       <section className="panel">
         <table className="table">
           <thead><tr><th>Phone</th><th>Signed up on</th><th>Where</th><th>Status</th><th /></tr></thead>

@@ -3,15 +3,15 @@ import Link from 'next/link'
 import { useId, useRef, type ReactNode } from 'react'
 import { Icon, type IconName } from './Icon'
 
-export function Top({ title, back, dirty, busy, onSave, saveLabel = 'Save', children }: {
-  title: string; back?: { href: string; label: string }; dirty?: boolean; busy?: boolean
+export function Top({ title, back, isNew, dirty, busy, onSave, saveLabel = 'Save', children }: {
+  title: string; back?: { href: string; label: string }; isNew?: boolean; dirty?: boolean; busy?: boolean
   onSave?: () => void; saveLabel?: string; children?: ReactNode
 }) {
   return (
     <header className="top">
       {back && <Link href={back.href} className="btn icon" aria-label={back.label}><Icon name="back" /></Link>}
       <h1>{title}</h1>
-      {onSave && (
+      {onSave && (dirty || busy || !isNew) && (
         <span className={busy ? 'state' : dirty ? 'state dirty' : 'state saved'} role="status">
           {busy ? 'Saving' : dirty ? 'Not saved yet' : <><Icon name="check" size={16} />Saved</>}
         </span>

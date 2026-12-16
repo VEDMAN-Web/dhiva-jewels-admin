@@ -17,7 +17,7 @@ export default function Pages() {
   return (
     <>
       <Top title="Pages"><button type="button" className="btn wine" onClick={() => setAdding(true)}><Icon name="plus" />New page</button></Top>
-      <p className="count-line">Open a page to move its sections up and down, change the words and photos, or add new sections.</p>
+      <div className="count-line">Open a page to move its sections up and down, change the words and photos, or add new sections.</div>
       {!data ? <Waiting error={error} /> : (
         <ul className="page-grid">
           {data.map((p) => (

@@ -63,9 +63,20 @@ export function useEditor<T extends object>(path: string | null, blank?: T) {
     }
   }
 
+  // Once a box is edited its old error no longer applies.
+  function clearErrors(start: string) {
+    setErrors((all) => {
+      const left = Object.entries(all).filter(([k]) => k !== start && !k.startsWith(start + '.'))
+      return left.length === 1 && left[0][0] === '_' ? {} : Object.fromEntries(left)
+    })
+  }
+
   return {
-    saved, draft, dirty, busy, errors, loadError, save, setDraft,
-    set: (patch: Partial<T>) => setDraft((d) => ({ ...d!, ...patch })),
+    saved, draft, dirty, busy, errors, loadError, save, setDraft, clearErrors,
+    set(patch: Partial<T>) {
+      setDraft((d) => ({ ...d!, ...patch }))
+      Object.keys(patch).forEach(clearErrors)
+    },
   }
 }
 
@@ -79,13 +90,34 @@ const leaveQuestion = {
 
 export function useUnsaved(dirty: boolean) {
   const router = useRouter()
-  const guarded = useRef(false)
+  const leaving = useRef(false)
+
+  // Back button: an extra history step on the same page lets us ask first instead of leaving at once.
+  const guarded = () => !!window.history.state?.guard
+  const addGuard = () => window.history.pushState({ guard: true }, '', window.location.href)
+  useEffect(() => {
+    if (dirty && !guarded()) addGuard()
+    let onGuard = guarded()
+    const goingBack = async () => {
+      if (leaving.current || !onGuard || guarded() || window.location.hash) return
+      if (!dirty) {
+        onGuard = false
+        return window.history.back()
+      }
+      addGuard()
+      if (await ask(leaveQuestion)) {
+        leaving.current = true
+        window.history.go(-2)
+      }
+    }
+    window.addEventListener('popstate', goingBack)
+    return () => window.removeEventListener('popstate', goingBack)
+  }, [dirty])
+
   useEffect(() => {
     if (!dirty) return
-    let leaving = false
-
     const closing = (e: BeforeUnloadEvent) => {
-      if (!leaving) e.preventDefault()
+      if (!leaving.current) e.preventDefault()
     }
     const clicking = async (e: MouseEvent) => {
       const link = (e.target as Element).closest?.('a[href]') as HTMLAnchorElement | null
@@ -93,29 +125,15 @@ export function useUnsaved(dirty: boolean) {
       e.preventDefault()
       e.stopPropagation()
       if (await ask(leaveQuestion)) {
-        leaving = true
+        leaving.current = true
         router.push(link.pathname + link.search)
       }
     }
-    const goingBack = async () => {
-      if (leaving) return
-      window.history.pushState(null, '', window.location.href)
-      if (await ask(leaveQuestion)) {
-        leaving = true
-        window.history.go(-2)
-      }
-    }
-
-    // The extra history step lets the Back button ask first instead of leaving at once.
-    if (!guarded.current) window.history.pushState(null, '', window.location.href)
-    guarded.current = true
     window.addEventListener('beforeunload', closing)
     window.addEventListener('click', clicking, true)
-    window.addEventListener('popstate', goingBack)
     return () => {
       window.removeEventListener('beforeunload', closing)
       window.removeEventListener('click', clicking, true)
-      window.removeEventListener('popstate', goingBack)
     }
   }, [dirty, router])
 }

@@ -4,7 +4,7 @@ import type { Order } from '@/lib/types'
 
 export function OrderRows({ orders }: { orders: Order[] }) {
   return (
-    <table className="table">
+    <table className="table order-table">
       <thead><tr><th>Order</th><th>Customer</th><th>When</th><th>Payment</th><th>Status</th><th className="num">Total</th></tr></thead>
       <tbody>
         {orders.map((o) => (

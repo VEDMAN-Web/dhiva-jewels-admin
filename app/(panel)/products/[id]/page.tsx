@@ -51,7 +51,7 @@ export default function ProductPage() {
 
   return (
     <>
-      <Top title={p.name || 'New product'} back={back} dirty={edit.dirty} busy={edit.busy} onSave={save} />
+      <Top title={p.name || 'New product'} back={back} isNew={isNew} dirty={edit.dirty} busy={edit.busy} onSave={save} />
       <Problem text={errors._} />
       <div className="two wide-left">
         <div className="stack">

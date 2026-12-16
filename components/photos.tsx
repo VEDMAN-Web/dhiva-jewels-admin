@@ -162,11 +162,11 @@ function PhotoDetails({ img, onChange, error }: { img: Img; onChange: (img: Img)
   )
 }
 
-export function PhotoField({ label, value, onChange, error, altError, hint }: { label: string; value?: Img | null; onChange: (img: Img | null) => void; error?: string; altError?: string; hint?: string }) {
+export function PhotoField({ label, required, value, onChange, error, altError, hint }: { label: string; required?: boolean; value?: Img | null; onChange: (img: Img | null) => void; error?: string; altError?: string; hint?: string }) {
   const [open, setOpen] = useState(false)
   return (
     <div className={error ? 'field wrong' : 'field'} role="group" aria-label={label}>
-      <div className="label"><b>{label}</b></div>
+      <div className="label"><b>{label}{required && <em> (needed)</em>}</b></div>
       <div className="photo-row">
         <Thumb img={value} size="lg" />
         <div className="grow">
@@ -196,11 +196,12 @@ export function PhotoList({ value, onChange, errors, max }: { value: Img[]; onCh
       {value.length > 0 && (
         <SortList items={value} keyOf={(i) => i.id} nameOf={(_, i) => `Photo ${i + 1}`} onMove={(from, to) => onChange(move(value, from, to))}>
           {(img, i, controls) => (
-            <div className="card photo-row">
-              <div className="stack tight"><Thumb img={img} size="lg" />{i === 0 && <span className="pill live">Main photo</span>}</div>
-              <div className="grow"><PhotoDetails img={img} error={errors[`images.${i}.alt`]} onChange={(next) => onChange(value.map((v, n) => (n === i ? next : v)))} /></div>
+            <div className="card photo-item">
+              <Thumb img={img} size="lg" />
+              <div className="photo-body"><PhotoDetails img={img} error={errors[`images.${i}.alt`]} onChange={(next) => onChange(value.map((v, n) => (n === i ? next : v)))} /></div>
               <div className="tools">
-                {controls}
+                {i === 0 ? <span className="pill live">Main photo</span> : <b>Photo {i + 1}</b>}
+                <span className="push">{controls}</span>
                 <button type="button" className="btn icon" aria-label={`Remove photo ${i + 1}`} onClick={() => remove(i, 'Photo removed')}><Icon name="bin" /></button>
               </div>
             </div>

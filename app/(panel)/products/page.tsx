@@ -78,11 +78,11 @@ export default function Products() {
           <option value="new">Marked as new</option>
         </select>
       </div>
-      <p className="count-line">
+      <div className="count-line">
         {shown.length} {shown.length === 1 ? 'product' : 'products'}
         <Help about="product order">Shoppers see products in this order. Drag a row by its dots, or use the arrows, then press Save order at the top. Clear the search and filters first to move things.</Help>
         {filtering && <button type="button" className="link" onClick={() => { setQ(''); setCategory(''); setShow('') }}>Clear search and filters</button>}
-      </p>
+      </div>
       {shown.length === 0 && <Empty icon="products" title={filtering ? 'Nothing matches' : 'No products yet'}><p>{filtering ? 'Try another word or clear the filters.' : 'Add your first piece with the New product button.'}</p></Empty>}
       <SortList items={shown} disabled={filtering} keyOf={(p) => p.id} nameOf={(p) => p.name} className="small"
         onMove={(from, to) => { const next = move(data, from, to); setData(next); setOrder(next.map((p) => p.id)) }}>
@@ -91,7 +91,7 @@ export default function Products() {
             {controls}
             <Link href={`/products/${p.id}`} className="product-main">
               <Thumb img={p.images[0]} />
-              <span className="grow"><b>{p.name}</b><small>{p.sku}{p.isNew && ' · New'}</small></span>
+              <span className="grow"><b>{p.name}</b><small>{p.sku}<span className="on-phone"> · {rupees(p.price ?? 0)}</span>{p.isNew && ' · New'}{p.status === 'draft' && <span className="on-phone"> · Draft</span>}</small></span>
             </Link>
             <span className="product-price">{rupees(p.price ?? 0)}{p.mrp && <s>{rupees(p.mrp)}</s>}</span>
             <StockBox product={p} onSave={(stock) => change(p.id, { stock })} />

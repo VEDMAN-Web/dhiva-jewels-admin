@@ -18,7 +18,7 @@ export default function Moved() {
   return (
     <>
       <Top title="Moved addresses"><button type="button" className="btn wine" onClick={() => setOpen({})}><Icon name="plus" />Add one</button></Top>
-      <p className="count-line">Old links that lead to a new page<Help about="moved addresses">When you change the web address of a product, collection, article or page, or delete it, we add a line here by ourselves. You only need to add one by hand for links we do not know about, for example an old link you printed on a card.</Help></p>
+      <div className="count-line">Old links that lead to a new page<Help about="moved addresses">When you change the web address of a product, collection, article or page, or delete it, we add a line here by ourselves. You only need to add one by hand for links we do not know about, for example an old link you printed on a card.</Help></div>
       {!data ? <Waiting error={error} /> : !data.length ? <Empty icon="moved" title="Nothing has moved"><p>That is good. Lines show up here when a web address changes.</p></Empty> : (
         <section className="panel">
           <table className="table">

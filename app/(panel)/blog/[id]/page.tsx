@@ -46,7 +46,7 @@ export default function PostPage() {
 
   return (
     <>
-      <Top title={p.title || 'New article'} back={back} dirty={edit.dirty} busy={edit.busy} onSave={save} />
+      <Top title={p.title || 'New article'} back={back} isNew={isNew} dirty={edit.dirty} busy={edit.busy} onSave={save} />
       <Problem text={errors._} />
       <div className="two wide-left">
         <div className="stack">

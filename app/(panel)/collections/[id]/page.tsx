@@ -47,7 +47,7 @@ export default function CollectionPage() {
 
   return (
     <>
-      <Top title={c.name || 'New collection'} back={back} dirty={edit.dirty} busy={edit.busy} onSave={save} />
+      <Top title={c.name || 'New collection'} back={back} isNew={isNew} dirty={edit.dirty} busy={edit.busy} onSave={save} />
       <Problem text={errors._} />
       <div className="two wide-left">
         <Panel title="Name and words">

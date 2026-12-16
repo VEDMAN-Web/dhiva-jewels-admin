@@ -19,7 +19,7 @@ export default function Team() {
   return (
     <>
       <Top title="Team"><button type="button" className="btn wine" onClick={() => setOpen({ role: 'editor', active: true })}><Icon name="plus" />Add person</button></Top>
-      <p className="count-line">People who can log in here<Help about="roles">The owner can do everything. An editor can work on orders, products, pages, photos and the blog, but cannot change settings or the team.</Help></p>
+      <div className="count-line">People who can log in here<Help about="roles">The owner can do everything. An editor can work on orders, products, pages, photos and the blog, but cannot change settings or the team.</Help></div>
       {!data ? <Waiting error={error} /> : (
         <section className="panel">
           <table className="table">

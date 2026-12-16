@@ -44,7 +44,7 @@ function OneField({ field: f, value, onChange, error, inner }: { field: Field; v
     case 'color': return (
       <Box {...base}>{(id) => <div className="row"><input id={id} type="color" value={(value as string) || '#4B0A18'} onChange={(e) => onChange(e.target.value)} /><span>{(value as string) || '#4B0A18'}</span></div>}</Box>
     )
-    case 'image': return <PhotoField label={f.label + (f.required ? ' (needed)' : '')} hint={f.help} value={value as Img} error={error ?? inner.id} altError={inner.alt} onChange={(v) => onChange(v ?? undefined)} />
+    case 'image': return <PhotoField label={f.label} required={f.required} hint={f.help} value={value as Img} error={error ?? inner.id} altError={inner.alt} onChange={(v) => onChange(v ?? undefined)} />
     case 'link': {
       const link = (value ?? { label: '', href: '' }) as Link
       return (

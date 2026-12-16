@@ -54,6 +54,10 @@ export default function PageEditor() {
     const start = `sections.${sent.current.indexOf(sid)}.props.`
     return Object.fromEntries(Object.entries(errors).filter(([k]) => k.startsWith(start)).map(([k, v]) => [k.slice(start.length), v]))
   }
+  function changeProps(s: Section, props: Values) {
+    change(s.id, { props })
+    Object.keys(props).filter((k) => props[k] !== s.props[k]).forEach((k) => edit.clearErrors(`sections.${sent.current.indexOf(s.id)}.props.${k}`))
+  }
   const openSection = (sid: string) => { listTop.current = window.scrollY; setOpenId(sid) }
 
   async function save() {
@@ -124,13 +128,13 @@ export default function PageEditor() {
               </div>
               <p className="hint">{typeOf(open)?.help}</p>
               {typeOf(open)?.fields.length
-                ? <FieldForm fields={typeOf(open)!.fields} values={open.props} errors={errorsOf(open.id)} onChange={(props) => change(open.id, { props })} />
+                ? <FieldForm fields={typeOf(open)!.fields} values={open.props} errors={errorsOf(open.id)} onChange={(props) => changeProps(open, props)} />
                 : <p>There is nothing to fill in here. It works by itself.</p>}
             </section>
           ) : (
             <div className="stack">
               <div className="row spread">
-                <p className="count-line"><b>{page.sections.length} sections, top to bottom</b><Help about="moving sections">The first card is the top of the page. Press the arrows to move a section up or down, or drag it by the dots. Turn the switch off to hide a section without losing it. Nothing changes for shoppers until you press Save.</Help></p>
+                <div className="count-line"><b>{page.sections.length} sections, top to bottom</b><Help about="moving sections">The first card is the top of the page. Press the arrows to move a section up or down, or drag it by the dots. Turn the switch off to hide a section without losing it. Nothing changes for shoppers until you press Save.</Help></div>
                 <button type="button" className="btn wine" onClick={() => setAdding(true)}><Icon name="plus" />Add section</button>
               </div>
               {page.sections.length === 0 && <Empty icon="pages" title="This page is empty"><p>Add your first section to start.</p></Empty>}
@@ -143,8 +147,8 @@ export default function PageEditor() {
                         <i>{i + 1}</i>
                         <span className="grow"><b>{nameOf(s)}</b><small className={wrong ? 'error' : ''}>{wrong ? 'Something is missing here. Tap to fix it.' : s.live ? summary(s.props) : 'Hidden from shoppers'}</small></span>
                       </button>
-                      <Switch on={s.live} label={`Show ${nameOf(s)}`} onChange={(live) => change(s.id, { live })} />
                       {controls}
+                      <Switch on={s.live} label={`Show ${nameOf(s)}`} onChange={(live) => change(s.id, { live })} />
                       <div className="tools">
                         <button type="button" className="btn" onClick={() => openSection(s.id)}><Icon name="edit" />Edit</button>
                         <button type="button" className="btn icon" aria-label={`Copy ${nameOf(s)}`} title="Copy" onClick={() => copy(i)}><Icon name="copy" /></button>

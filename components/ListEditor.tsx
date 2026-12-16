@@ -37,7 +37,7 @@ export function ListEditor<T extends { id: string; status: Status; image?: Img }
       </Top>
       {!data ? <Waiting error={error} /> : data.length === 0 ? <Empty icon={icon} title="Nothing here yet"><p>Start with the {newLabel} button.</p></Empty> : (
         <>
-          <p className="count-line">{data.length} in total<Help about="the order">{help}</Help></p>
+          <div className="count-line">{data.length} in total<Help about="the order">{help}</Help></div>
           <SortList items={data} keyOf={(d) => d.id} nameOf={nameOf} className="small" onMove={(from, to) => { setData(move(data, from, to)); setDirty(true) }}>
             {(d, _, controls) => (
               <div className="card product short">
