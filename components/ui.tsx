@@ -29,8 +29,10 @@ export function Help({ children, about }: { children: ReactNode; about: string }
   const place = () => {
     const at = button.current!.getBoundingClientRect()
     const el = box.current!
-    el.style.left = `${Math.max(12, Math.min(at.left - 20, window.innerWidth - el.offsetWidth - 12))}px`
-    el.style.top = `${at.bottom + el.offsetHeight + 12 > window.innerHeight ? Math.max(12, at.top - el.offsetHeight - 6) : at.bottom + 6}px`
+    const { width, height } = el.getBoundingClientRect()
+    const zoom = Number(getComputedStyle(document.documentElement).zoom) || 1 // measured sizes include it, "left" and "top" do not
+    el.style.left = `${Math.max(12, Math.min(at.left - 20, window.innerWidth - width - 12)) / zoom}px`
+    el.style.top = `${(at.bottom + height + 12 > window.innerHeight ? Math.max(12, at.top - height - 6) : at.bottom + 6) / zoom}px`
   }
   return (
     <>
